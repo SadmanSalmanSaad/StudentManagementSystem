@@ -1,0 +1,59 @@
+@model IEnumerable<StudentManagement.Models.Student>
+@{
+    ViewData["Title"] = "Students";
+    var search = ViewBag.Search as string;
+    bool over18 = ViewBag.Over18 is bool b && b;
+}
+
+<h1>Students</h1>
+
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input name="search" value="@search" class="form-control" placeholder="Search by name..." />
+    </div>
+    <div class="col-auto form-check mt-2">
+        <input type="checkbox" class="form-check-input" id="over18" name="over18" value="true" @(over18 ? "checked" : "") />
+        <label class="form-check-label" for="over18">Age > 18</label>
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-primary" type="submit">Filter</button>
+        <a asp-action="Index" class="btn btn-secondary">Reset</a>
+    </div>
+</form>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Add New Student</a>
+</p>
+
+<p>
+    <strong>Total Students:</strong> @ViewBag.TotalCount |
+    <strong>Matching Filter:</strong> @ViewBag.FilteredCount
+</p>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>First</th>
+        <th>Last</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.FirstName</td>
+            <td>@s.LastName</td>
+            <td>@s.Email</td>
+            <td>@s.Age</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@s.Id" class="btn btn-sm btn-outline-info">Details</a>
+                <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
